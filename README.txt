@@ -36,3 +36,5 @@ V6 optional local Office conversion (Windows): install Python and LibreOffice, t
   python local_convert.py "invoice.docx" pdf
 Outputs are saved beside the source. These are experimental, not exact-layout guarantees. XLSX extracts detected tables only; PPTX does not reconstruct all vector shapes. DOCX requires pdf2docx. Review dependency licenses before redistribution (PyMuPDF AGPL/commercial). No server is started. This CLI is separate from the GitHub Pages app and does not run on iPhone.
 See V6-STATUS.txt for remaining limitations.
+
+BUILD 3: Browser Office tools default to visual copies (PNG page images, not editable). Excel uses one sheet per PDF page; PowerPoint uses first page slide dimensions and fits other pages. Basic editable text remains optional for Word and Excel. For editable layout reconstruction use local_convert.py as described above. No browser integration of the local engine yet. Browser rendering and Office compatibility require manual testing.
