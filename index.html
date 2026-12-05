@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PDFZEN - Free PDF Tools</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><button id="home">PDF<b>ZEN</b></button><span>100% free. Files stay on your device. (v4)</span><button id="install">⬇ Install App</button></header>
+<main>
+ <section id="grid"></section>
+ <section id="work" hidden>
+  <h2 id="title"></h2><p id="help"></p>
+  <label class="drop" id="drop">Tap to choose or drop files<input type="file" id="file" hidden></label>
+  <ul id="list"></ul>
+  <div id="opts"></div>
+  <div id="thumbs"></div>
+  <div id="editor" hidden>
+   <div class="bar">
+    <select id="mode"><option value="replace">Edit existing text</option><option value="text">Add text</option><option value="white">Whiteout</option><option value="draw">Draw / Sign</option></select>
+    <label>Size <input type="number" id="size" value="14" min="6" max="96"></label>
+    <input type="color" id="color" value="#000000" aria-label="Color">
+    <button id="undo">Undo</button><button id="remove">Delete text</button><button id="prev">&lt;</button><span id="pageNo"></span><button id="next">&gt;</button>
+   </div>
+   <div class="scroll"><div id="stage"><canvas id="base"></canvas><canvas id="over"></canvas></div></div>
+  </div>
+  <button id="run" class="primary">Download result</button>
+  <p id="status" role="status"></p>
+ </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
