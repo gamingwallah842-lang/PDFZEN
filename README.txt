@@ -27,3 +27,12 @@ TESTING (stage 1): automated headless Chromium with a substitute newer pdf.js an
 Not tested: Windows, Android, iPhone Safari, Hindi documents, large files, installation, offline, update flow.
 
 THIRD-PARTY: pdf-lib 1.17.1 (MIT), PDF.js 3.11.174 (Apache-2.0), JSZip 3.10.1 (MIT or GPLv3), docx 9.8.1 (MIT), PptxGenJS 4.0.1 (MIT).
+
+V6 optional local Office conversion (Windows): install Python and LibreOffice, then run:
+  python -m pip install pymupdf pdf2docx openpyxl python-pptx
+  python local_convert.py "invoice.pdf" docx
+  python local_convert.py "invoice.pdf" xlsx
+  python local_convert.py "invoice.pdf" pptx
+  python local_convert.py "invoice.docx" pdf
+Outputs are saved beside the source. These are experimental, not exact-layout guarantees. XLSX extracts detected tables only; PPTX does not reconstruct all vector shapes. DOCX requires pdf2docx. Review dependency licenses before redistribution (PyMuPDF AGPL/commercial). No server is started. This CLI is separate from the GitHub Pages app and does not run on iPhone.
+See V6-STATUS.txt for remaining limitations.
